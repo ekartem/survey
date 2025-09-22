@@ -326,20 +326,112 @@
             }
         }
 
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            
-            .radio-group {
-                flex-direction: column;
-                gap: 8px;
-            }
-            
-            .header h1 {
-                font-size: 1.8em;
-            }
-        }
+ @media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    /* Enhanced mobile responsiveness for results */
+    .result-card {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .result-card h3 {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+    
+    .radar-container {
+        width: 100%;
+        max-width: 300px;
+        height: 300px;
+        margin: 15px auto;
+    }
+    
+    /* Make tables horizontally scrollable on mobile */
+    .score-table, .comparison-table {
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    
+    .score-table thead,
+    .score-table tbody,
+    .comparison-table thead,
+    .comparison-table tbody {
+        display: table;
+        width: 100%;
+        min-width: 600px; /* Ensure minimum table width */
+    }
+    
+    .score-table th,
+    .score-table td,
+    .comparison-table th,
+    .comparison-table td {
+        padding: 8px 6px;
+        min-width: 80px;
+        white-space: normal;
+        word-wrap: break-word;
+        display: table-cell;
+    }
+    
+    /* Add scroll hint for tables */
+    .score-table::after,
+    .comparison-table::after {
+        content: "← Прокрутіть горизонтально →";
+        display: block;
+        text-align: center;
+        font-size: 11px;
+        color: #666;
+        padding: 5px;
+        background: #f8f9fa;
+        border-top: 1px solid #ddd;
+    }
+    
+    .profile-match {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .profile-match h4 {
+        font-size: 1.1em;
+        margin-bottom: 10px;
+    }
+    
+    .strength-box, .warning-box, .recommendation {
+        padding: 12px;
+        margin: 10px 0;
+    }
+    
+    .strength-box h5, .warning-box h5, .recommendation h5 {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+    
+    .strength-box ul, .warning-box ul, .recommendation ul {
+        padding-left: 20px;
+    }
+    
+    .strength-box li, .warning-box li, .recommendation li {
+        margin: 6px 0;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+}
     </style>
 </head>
 <body>
@@ -540,6 +632,9 @@ const clusterProfiles = {
   },
   scl: {
     1: { 
+	  SCL_Hostility: 2.1, SCL_Interpersonal_Sensitivity: 2.3, SCL_Anxiety: 2.8, 
+	  SCL_Phobic_Anxiety: 1.9, SCL_Paranoid_Ideation: 2.0, SCL_Obsessive_Compulsive: 2.2, 
+	  SCL_Depression: 2.1, SCL_Somatization: 1.5, SCL_Psychoticism: 1.3,
       total: 18, 
       name: "Тривожно-пильні (особлива увага)",
       size: 11,
@@ -556,6 +651,9 @@ const clusterProfiles = {
       ]
     },
     2: { 
+	  SCL_Hostility: 0.8, SCL_Interpersonal_Sensitivity: 0.9, SCL_Anxiety: 1.2, 
+      SCL_Phobic_Anxiety: 1.1, SCL_Paranoid_Ideation: 1.0, SCL_Obsessive_Compulsive: 1.8, 
+      SCL_Depression: 1.0, SCL_Somatization: 0.7, SCL_Psychoticism: 0.5,
       total: 8, 
       name: "Поціновувачі порядку",
       size: 46,
@@ -573,6 +671,9 @@ const clusterProfiles = {
       ]
     },
     3: { 
+	  SCL_Hostility: 0.3, SCL_Interpersonal_Sensitivity: 0.8, SCL_Anxiety: 0.9, 
+      SCL_Phobic_Anxiety: 0.7, SCL_Paranoid_Ideation: 0.6, SCL_Obsessive_Compulsive: 0.8, 
+      SCL_Depression: 0.4, SCL_Somatization: 0.2, SCL_Psychoticism: 0.3,
       total: 3, 
       name: "Стабільні, але уникаючі",
       size: 26,
@@ -592,6 +693,7 @@ const clusterProfiles = {
   },
   qmethod: {
     1: {
+      pos1: 1.2, pos2: 2.1, pos3: 3.4, pos4: 5.8, pos5: 6.7, pos6: 7.1, pos7: 4.9, pos8: 4.3,
       name: "Стати на власні ноги",
       size: 22,
       description: "Що головне: 'Можливість стати більш незалежним', 'Спосіб підготуватися до професії'",
@@ -606,6 +708,7 @@ const clusterProfiles = {
       ]
     },
     2: {
+      pos1: 4.8, pos2: 5.2, pos3: 4.1, pos4: 1.5, pos5: 2.3, pos6: 7.8, pos7: 6.9, pos8: 3.2,
       name: "Вчитись широко і розібратися в собі",
       size: 47,
       description: "Що головне: 'Розширення кругозору', 'Можливість краще зрозуміти себе'",
@@ -620,6 +723,7 @@ const clusterProfiles = {
       ]
     },
     3: {
+	  pos1: 2.1, pos2: 4.8, pos3: 1.3, pos4: 4.2, pos5: 6.9, pos6: 3.1, pos7: 5.7, pos8: 7.8,
       name: "Наступний крок — за планом",
       size: 14,
       description: "Що головне: 'Очевидний наступний крок після школи', 'Можливість визначитись... і спланувати майбутнє'",
@@ -878,11 +982,6 @@ function clearValidation(questionId) {
   if (questionBlock) {
     questionBlock.classList.remove('unanswered');
   }
-  
-  // Clear validation message if all questions are answered
-  if (validateAllAnswered(true)) {
-    document.getElementById('validation-message').innerHTML = '';
-  }
 }
 
 function validateAllAnswered(silent = false) {
@@ -1080,7 +1179,7 @@ function calculateResults() {
     
     // Create radar charts after DOM is updated
     setTimeout(() => {
-      createRadarCharts(hexacoScores, riasecScores, sclScores, clusters);
+      createRadarCharts(hexacoScores, riasecScores, sclScores, clusters, qRanking);
     }, 100);
   }, 1000);
 }
@@ -1200,17 +1299,48 @@ function determineClusters(hexaco, riasec, scl, qRanking) {
     }
   }
   
-  // SCL cluster based on total score
-  let sclCluster = 1;
-  if (scl.total <= 5) sclCluster = 3;
-  else if (scl.total <= 12) sclCluster = 2;
-  else sclCluster = 1;
+ // SCL cluster
+minDistance = Infinity;
+let sclCluster = 1;
+for (let c in clusterProfiles.scl) {
+  const profile = clusterProfiles.scl[c];
+  const distance = Math.sqrt(
+    Math.pow(scl.individual[0] - profile.SCL_Hostility, 2) +
+    Math.pow(scl.individual[1] - profile.SCL_Interpersonal_Sensitivity, 2) +
+    Math.pow(scl.individual[2] - profile.SCL_Anxiety, 2) +
+    Math.pow(scl.individual[3] - profile.SCL_Phobic_Anxiety, 2) +
+    Math.pow(scl.individual[4] - profile.SCL_Paranoid_Ideation, 2) +
+    Math.pow(scl.individual[5] - profile.SCL_Obsessive_Compulsive, 2) +
+    Math.pow(scl.individual[6] - profile.SCL_Depression, 2) +
+    Math.pow(scl.individual[7] - profile.SCL_Somatization, 2) +
+    Math.pow(scl.individual[8] - profile.SCL_Psychoticism, 2)
+  );
+  if (distance < minDistance) {
+    minDistance = distance;
+    sclCluster = parseInt(c);
+  }
+}
   
-  // Q-method cluster (simplified based on top priorities)
-  let qCluster = 1;
-  if (qRanking[0] === 1 || qRanking[1] === 1) qCluster = 1; // Career focus
-  else if (qRanking[0] === 4 || qRanking[1] === 4 || qRanking[0] === 5 || qRanking[1] === 5) qCluster = 2; // Self-discovery
-  else qCluster = 3; // Structured path
+// Q-method cluster
+let qCluster = 1;
+minDistance = Infinity;
+for (let c in clusterProfiles.qmethod) {
+  const profile = clusterProfiles.qmethod[c];
+  const distance = Math.sqrt(
+    Math.pow(qRanking[0] - profile.pos1, 2) +
+    Math.pow(qRanking[1] - profile.pos2, 2) +
+    Math.pow(qRanking[2] - profile.pos3, 2) +
+    Math.pow(qRanking[3] - profile.pos4, 2) +
+    Math.pow(qRanking[4] - profile.pos5, 2) +
+    Math.pow(qRanking[5] - profile.pos6, 2) +
+    Math.pow(qRanking[6] - profile.pos7, 2) +
+    Math.pow(qRanking[7] - profile.pos8, 2)
+  );
+  if (distance < minDistance) {
+    minDistance = distance;
+    qCluster = parseInt(c);
+  }
+}
   
   return {
     hexaco: hexacoCluster,
@@ -1229,7 +1359,7 @@ function generateResultsHtml(hexaco, riasec, scl, qRanking, clusters) {
     <div class="result-card">
       <h3>🧩 Профіль особистості HEXACO</h3>
       <div class="radar-container">
-        <canvas id="hexaco-chart" width="400" height="400"></canvas>
+        <canvas id="hexaco-chart" style="max-width: 100%; height: auto;"></canvas>
       </div>
       ${generateDetailedHexacoProfile(hexaco, clusters.hexaco)}
     </div>
@@ -1237,7 +1367,7 @@ function generateResultsHtml(hexaco, riasec, scl, qRanking, clusters) {
     <div class="result-card">
       <h3>💼 Професійні інтереси RIASEC</h3>
       <div class="radar-container">
-        <canvas id="riasec-chart" width="400" height="400"></canvas>
+        <canvas id="riasec-chart" style="max-width: 100%; height: auto;"></canvas>
       </div>
       ${generateDetailedRiasecProfile(riasec, clusters.riasec)}
     </div>
@@ -1245,7 +1375,7 @@ function generateResultsHtml(hexaco, riasec, scl, qRanking, clusters) {
     <div class="result-card">
       <h3>🧘 Рівень стресу та психологічне благополуччя</h3>
       <div class="radar-container">
-        <canvas id="scl-chart" width="400" height="400"></canvas>
+        <canvas id="scl-chart" style="max-width: 100%; height: auto;"></canvas>
       </div>
       ${generateDetailedSclProfile(scl, clusters.scl)}
     </div>
@@ -1253,7 +1383,7 @@ function generateResultsHtml(hexaco, riasec, scl, qRanking, clusters) {
     <div class="result-card">
       <h3>🎯 Сенс навчання в університеті</h3>
       <div class="radar-container">
-        <canvas id="qmethod-chart" width="400" height="400"></canvas>
+        <canvas id="qmethod-chart" style="max-width: 100%; height: auto;"></canvas>
       </div>
       ${generateDetailedQProfile(qRanking, clusters.qmethod)}
     </div>
@@ -1694,7 +1824,7 @@ function generateIntegratedRecommendations(clusters, hexaco, riasec, scl) {
 // CHART CREATION
 // ========================================
 
-function createRadarCharts(hexaco, riasec, scl, clusters) {
+function createRadarCharts(hexaco, riasec, scl, clusters, qRanking) {
   // Destroy existing charts
   Object.values(radarCharts).forEach(chart => {
     if (chart) chart.destroy();
@@ -1813,6 +1943,138 @@ function createRadarCharts(hexaco, riasec, scl, clusters) {
       }
     });
   }
+  
+  // SCL chart
+const sclCtx = document.getElementById('scl-chart');
+if (sclCtx) {
+  const profile = clusterProfiles.scl[clusters.scl];
+  const sclData = scl.individual || [0,0,0,0,0,0,0,0,0];
+  
+ const profileData = [
+  profile.SCL_Hostility, profile.SCL_Interpersonal_Sensitivity, profile.SCL_Anxiety,
+  profile.SCL_Phobic_Anxiety, profile.SCL_Paranoid_Ideation, profile.SCL_Obsessive_Compulsive,
+  profile.SCL_Depression, profile.SCL_Somatization, profile.SCL_Psychoticism
+];
+  
+  radarCharts.scl = new Chart(sclCtx, {
+    type: 'radar',
+    data: {
+      labels: ['Ворожість', 'Міжособ. чутливість', 'Тривожність', 'Фобічна тривожність', 'Параноїдальні переж.', 'Обсесивно-компульс.', 'Депресивність', 'Соматизація', 'Психотизм'],
+      datasets: [
+        {
+          label: 'Ваші результати',
+          data: sclData,
+          borderColor: 'rgb(255, 99, 132)',
+          backgroundColor: 'rgba(255, 99, 132, 0.2)',
+          pointBackgroundColor: 'rgb(255, 99, 132)',
+          pointRadius: 5,
+          lineWidth: 3
+        },
+        {
+          label: `Типовий профіль "${profile.name}"`,
+          data: profileData,
+          borderColor: 'rgb(255, 206, 86)',
+          backgroundColor: 'rgba(255, 206, 86, 0.1)',
+          pointBackgroundColor: 'rgb(255, 206, 86)',
+          pointRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        r: {
+          min: 0,
+          max: 3,
+          ticks: {
+            stepSize: 1,
+            font: {
+              size: 12
+            }
+          },
+          pointLabels: {
+            font: {
+              size: 10
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+}
+
+// Q-method chart
+const qmethodCtx = document.getElementById('qmethod-chart');
+if (qmethodCtx) {
+  const profile = clusterProfiles.qmethod[clusters.qmethod];
+  // Convert ranking (1-8) to inverted importance scale (8-1) for better visualization
+  const qData = qRanking.map(rank => 9 - rank);
+  
+  // Generate typical cluster ranking patterns
+ // Replace the clusterPattern generation with:
+const clusterPattern = [
+  9 - profile.pos1, 9 - profile.pos2, 9 - profile.pos3, 9 - profile.pos4,
+  9 - profile.pos5, 9 - profile.pos6, 9 - profile.pos7, 9 - profile.pos8
+];
+  
+  radarCharts.qmethod = new Chart(qmethodCtx, {
+    type: 'radar',
+    data: {
+      labels: ['Кар\'єрна підготовка', 'Незалежність', 'Планування життя', 'Розширення кругозору', 'Самопізнання', 'Наступний крок', 'Соціальні зв\'язки', 'Відхід від проблем'],
+      datasets: [
+        {
+          label: 'Важливість для вас',
+          data: qData,
+          borderColor: 'rgb(153, 102, 255)',
+          backgroundColor: 'rgba(153, 102, 255, 0.2)',
+          pointBackgroundColor: 'rgb(153, 102, 255)',
+          pointRadius: 5,
+          lineWidth: 3
+        },
+        {
+          label: `Типовий профіль "${profile.name}"`,
+          data: clusterPattern,
+          borderColor: 'rgb(75, 192, 192)',
+          backgroundColor: 'rgba(75, 192, 192, 0.1)',
+          pointBackgroundColor: 'rgb(75, 192, 192)',
+          pointRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        r: {
+          min: 1,
+          max: 8,
+          ticks: {
+            stepSize: 1,
+            font: {
+              size: 12
+            }
+          },
+          pointLabels: {
+            font: {
+              size: 10
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+}
 }
 
 // ========================================
