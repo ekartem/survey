@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опитування студентів ФІКТ</title>
+    <style>
+        /* Fixed and improved styles */
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 16px;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .header strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .survey-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .survey-section h3 {
+            color: #2c3e50;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .question-block {
+            margin: 20px 0;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+        }
+
+        .question-block.unanswered {
+            border-left-color: #dc3545;
+            background-color: #fff5f5;
+        }
+
+        .question-label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background: white;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-option:hover {
+            background: #e7f1ff;
+            border-color: #007bff;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            font-weight: normal;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            color: #007bff;
+            font-weight: 500;
+        }
+
+        select, input[type="number"] {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .submit-button {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+
+        .results-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+
+        .results-section.results-visible {
+            opacity: 1;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+        }
+
+        .result-card h3 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .radar-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            height: 400px;
+        }
+
+        .score-table, .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .score-table th,
+        .score-table td,
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .score-table th,
+        .comparison-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .comparison-table .above-average {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .comparison-table .below-average {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .ranking-item {
+            padding: 15px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: move;
+            border: 2px solid #dee2e6;
+            user-select: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .ranking-item:hover {
+            background: #e7f1ff;
+            border-color: #007bff;
+        }
+
+        .ranking-item.dragging {
+            opacity: 0.6;
+            transform: scale(1.02);
+        }
+
+        .profile-match {
+            padding: 20px;
+            background: #e7f1ff;
+            border-left: 4px solid #007bff;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .recommendation {
+            padding: 18px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #b3d9ff;
+        }
+
+        .strength-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .validation-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid #dc3545;
+        }
+
+        .validation-error ul {
+            margin: 10px 0 0 20px;
+        }
+
+        #loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .result-card {
+                page-break-inside: avoid;
+            }
+            
+            .radar-container {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed header section with proper HTML structure -->
+    <div class="header">
+        <h1>Опитування студентів ФІКТ</h1>
+        <p>Це опитування допоможе вам краще зрозуміти свої особистісні риси, професійні інтереси та рівень стресу. Після заповнення ви отримаєте персоналізований профіль з рекомендаціями.</p>
+        <p><strong>Час заповнення:</strong> 10-15 хвилин</p>
+        <p><strong>Конфіденційність:</strong> Ваші відповіді не зберігаються і обробляються лише в вашому браузері</p>
+        <hr style="margin: 20px 0; border: 1px solid #dee2e6;">
+    </div>
+
+<div id="survey-app">
+<p style="text-align: center; padding: 20px;">
+⏳ Завантаження опитування...
+</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// ========================================
+// SURVEY DATA DEFINITIONS
+// ========================================
+
+// HEXACO-18 Questions
+const hexacoQuestions = [
+  {id: 'hex1', text: "Я б не став підлещуватися, щоб отримати підвищення або збільшення зарплати, навіть якби думав, що це спрацює", scale: 'H'},
+  {id: 'hex2', text: "Якби я хотів чогось від когось, я б сміявся навіть з найгірших жартів цієї людини", scale: 'H', reverse: true},
+  {id: 'hex3', text: "Я не вважав би себе особливою людиною", scale: 'H', reverse: true},
+  {id: 'hex4', text: "Іноді я не можу заснути через хвилювання", scale: 'E'},
+  {id: 'hex5', text: "Я рідко буваю засмученим після того як мене критикують чи принижують", scale: 'E', reverse: true},
+  {id: 'hex6', text: "Я переживаю коли мені потрібно йти до стоматолога", scale: 'E'},
+  {id: 'hex7', text: "Я відчуваю себе достатньо енергійно більшу частину часу", scale: 'X'},
+  {id: 'hex8', text: "На вечірках я вважаю за краще спілкуватися з людьми, яких добре знаю", scale: 'X', reverse: true},
+  {id: 'hex9', text: "Перше, що я роблю в новому місці, — заводжу друзів", scale: 'X'},
+  {id: 'hex10', text: "Я рідко тримаю образу, навіть на тих, хто серйозно мене образив", scale: 'A'},
+  {id: 'hex11', text: "Коли люди мене критикують, я намагаюся зрозуміти їхню точку зору", scale: 'A'},
+  {id: 'hex12', text: "Я намагаюся помститися людям, які мене образили", scale: 'A', reverse: true},
+  {id: 'hex13', text: "Я намагаюся виконувати свої обов'язки якомога краще", scale: 'C'},
+  {id: 'hex14', text: "Я часто проявляю недбалість у своїй роботі", scale: 'C', reverse: true},
+  {id: 'hex15', text: "Я намагаюся бути організованим", scale: 'C'},
+  {id: 'hex16', text: "Мені подобається вивчати нові ідеї", scale: 'O'},
+  {id: 'hex17', text: "Мені нецікаво обговорювати теорії або абстрактні ідеї", scale: 'O', reverse: true},
+  {id: 'hex18', text: "Мені подобається читати книги, які кидають виклик моєму мисленню", scale: 'O'}
+];
+
+// RIASEC Questions
+const riasecQuestions = [
+  {id: 'ria1', text: "Працювати з інструментами та машинами", scale: 'R'},
+  {id: 'ria2', text: "Виконувати фізичну роботу", scale: 'R'},
+  {id: 'ria3', text: "Ремонтувати або будувати речі", scale: 'R'},
+  {id: 'ria4', text: "Проводити наукові дослідження", scale: 'I'},
+  {id: 'ria5', text: "Аналізувати дані та інформацію", scale: 'I'},
+  {id: 'ria6', text: "Розв'язувати складні проблеми", scale: 'I'},
+  {id: 'ria7', text: "Створювати художні роботи", scale: 'A'},
+  {id: 'ria8', text: "Виступати перед аудиторією", scale: 'A'},
+  {id: 'ria9', text: "Працювати в креативній сфері", scale: 'A'},
+  {id: 'ria10', text: "Допомагати людям вирішувати їхні проблеми", scale: 'S'},
+  {id: 'ria11', text: "Навчати або консультувати інших", scale: 'S'},
+  {id: 'ria12', text: "Працювати в команді над спільною метою", scale: 'S'},
+  {id: 'ria13', text: "Керувати проектами або людьми", scale: 'E'},
+  {id: 'ria14', text: "Переконувати інших у своїх ідеях", scale: 'E'},
+  {id: 'ria15', text: "Приймати важливі рішення", scale: 'E'},
+  {id: 'ria16', text: "Організовувати та систематизувати інформацію", scale: 'C'},
+  {id: 'ria17', text: "Дотримуватися чітких правил та процедур", scale: 'C'},
+  {id: 'ria18', text: "Працювати з документами та звітами", scale: 'C'}
+];
+
+// SCL-9-NR Questions
+const sclQuestions = [
+  {id: 'scl1', text: "Спалахи роздратування або гніву"},
+  {id: 'scl2', text: "Відчуття, що інші не розуміють вас або не співчувають вам"},
+  {id: 'scl3', text: "Відчуття напруги або збудження"},
+  {id: 'scl4', text: "Напади страху або паніки"},
+  {id: 'scl5', text: "Відчуття, що інші спостерігають за вами або говорять про вас"},
+  {id: 'scl6', text: "Необхідність перевіряти й перевіряти те, що ви робите"},
+  {id: 'scl7', text: "Відчуття самотності"},
+  {id: 'scl8', text: "Головні болі"},
+  {id: 'scl9', text: "Відчуття відчуженості від інших людей"}
+];
+
+// Q-method statements
+const qStatements = [
+  "Спосіб підготуватися до професії та підвищити майбутні заробітки",
+  "Можливість стати більш незалежним, сформуватись як особистість",
+  "Можливість визначитись, що робити далі в житті і спланувати майбутнє",
+  "Розширення кругозору, знайомство з новими ідеями та досвідом",
+  "Можливість краще зрозуміти себе, розкрити свої вподобання",
+  "Очевидний наступний крок після школи",
+  "Можливість познайомитись із новими людьми, завести друзів",
+  "Можливість вирватися з домашніх проблем і обстановки"
+];
+
+// Detailed cluster profiles based on R script data
+const clusterProfiles = {
+  hexaco: {
+    1: { 
+      H: 3.2, E: 2.1, X: 2.3, A: 3.0, C: 2.8, O: 3.6, 
+      name: "Надійні інтроверти",
+      size: 36,
+      description: "Найбільш проявлені: Відкритість, Чесність. Найменш проявлені: Емоційність, Екстраверсія",
+      strengths: "Етичність, інтелектуальна допитливість, глибоке занурення",
+      risks: "Замкненість у собі, менше обміну ідеями",
+      studentAdvice: [
+        "Плануйте короткі зустрічі з оновлення статусу (стендапи) та огляди коду, щоб обмінюватись думками з колегами",
+        "Тримайте 'журнал рішень' у репозиторії; це компенсує невисоку екстраверсію і допомагає пояснювати свої думки оточуючим"
+      ],
+      teacherAdvice: [
+        "Давайте роль 'дизайнера рішень/архітектора' в проєктах; заохочуйте письмові технічні обґрунтування",
+        "Оцінювання: більше ваги письмовим поясненням/дизайн-докам"
+      ]
+    },
+    2: { 
+      H: 2.9, E: 2.0, X: 3.5, A: 3.1, C: 3.7, O: 2.5, 
+      name: "Добросовісні відмінники",
+      size: 23,
+      description: "Найбільш проявлені: Добросовісність, Екстраверсія. Стриманіші: Емоційність, Відкритість",
+      strengths: "Надійність, комунікабельність, планування",
+      risks: "Вигорання через перфекціонізм, консерватизм",
+      studentAdvice: [
+        "Визначайте 'достатньо добре' заздалегідь; інакше будете переробляти до нескінченності",
+        "Обмежуйте кількість переробок 1-2 ітераціями",
+        "Беріть нові ідеї від інших, а не тільки від викладача"
+      ],
+      teacherAdvice: [
+        "Чіткі критерії виконання завдань та дедлайни",
+        "Парне програмування з менш консервативними студентами"
+      ]
+    },
+    3: { 
+      H: 3.1, E: 3.6, X: 3.4, A: 2.5, C: 2.3, O: 3.2, 
+      name: "Креативні емпати",
+      size: 24,
+      description: "Найбільш проявлені: Емоційність, Екстраверсія, Відкритість. Стриманіші: Приємність, Добросовісність",
+      strengths: "Креативність, емпатія, нові ідеї",
+      risks: "Нестабільність настрою, труднощі з дотриманням дедлайнів",
+      studentAdvice: [
+        "Використовуйте техніки тайм-менеджменту (Pomodoro, календарні блоки)",
+        "Знайдіть баді-партнера для взаємного контролю дедлайнів",
+        "Створюйте буферний час для неочікуваних ідей та змін"
+      ],
+      teacherAdvice: [
+        "Гнучкі дедлайни з можливістю перенесення за умови попереднього повідомлення",
+        "Заохочуйте експерименти, але з чіткими рамками"
+      ]
+    }
+  },
+  riasec: {
+    1: { 
+      R: 6, I: 12, A: 6, S: 7, E: 7, C: 9, 
+      name: "Дослідники-аналітики",
+      size: 23,
+      description: "Найбільший інтерес: Дослідницька діяльність (I). Менший інтерес до фізичної роботи",
+      interests: "Програмування, алгоритми, математичне моделювання, машинне навчання",
+      growthArea: "Командна робота, презентації рішень",
+      studentAdvice: [
+        "Займайтесь фундаментальними алгоритмами, структурами даних, математикою",
+        "Розвивайте навички роботи в команді через код-рев'ю та парне програмування"
+      ],
+      teacherAdvice: [
+        "Завдання з алгоритмічною складністю та математичним обґрунтуванням",
+        "Заохочуйте до участі в олімпіадах з програмування"
+      ]
+    },
+    2: { 
+      R: 6, I: 9, A: 11, S: 11, E: 8, C: 7, 
+      name: "Креативні комунікатори",
+      size: 30,
+      description: "Усі шість шкал високі - цікаво все",
+      interests: "Прототипування, UX/UI, візуалізація даних",
+      growthArea: "Тести, надійність, доведення до релізу",
+      studentAdvice: [
+        "Оберіть 1-2 напрями (наприклад, UX і візуалізація даних) і доведіть їх до робочого стану: тести, базові метрики швидкодії, маленький реліз",
+        "Працюйте в парі з одногрупниками з Кластера 1 (для 'заземлення') і Кластера 3 (для якості та процесу)"
+      ],
+      teacherAdvice: [
+        "Організуйте дизайн-спринти та прототипування, але з чітким прийняттям готової роботи: обов'язкові тести, мінімальне впровадження, короткі тести з користувачами",
+        "Попросіть студентів цього кластера свідомо відсіяти зайве і назвати 1-2 напрямки, у яких вони хочуть заглибитися"
+      ]
+    },
+    3: { 
+      R: 5, I: 7, A: 7, S: 10, E: 8, C: 10, 
+      name: "Організатори процесів",
+      size: 30,
+      description: "Найбільший інтерес: Взаємодія з людьми (S), Впорядкованість (C)",
+      interests: "Інтерв'ю з користувачами, вимоги, автоматизовані тести, документація, випуски версій",
+      growthArea: "Низькорівневий код, апаратна частина",
+      studentAdvice: [
+        "Спілкуйтесь із користувачами, записуйте вимоги, автоматизуйте тестування, пишіть документацію, займайтесь випуском релізів",
+        "Щоб не відходити далеко від технічної частини, обов'язково виконуйте невеликі задачі з кодування"
+      ],
+      teacherAdvice: [
+        "Додайте завдання або проєкти роль 'дослідник користувачів', 'керівник тестування', 'координатор випуску'",
+        "В навчальних завданнях оцінюйте не тільки функціонал, а й якість процесу, покриття тестами, зрозумілу документацію"
+      ]
+    }
+  },
+  scl: {
+    1: { 
+      total: 18, 
+      name: "Тривожно-пильні (особлива увага)",
+      size: 11,
+      description: "Висока тривожність і підозрілі думки; також підвищена чутливість до чужих оцінок і страх окремих ситуацій",
+      impact: "Багато роздумів 'а що, якщо раптом' і повторних перевірок, складно почати або завершити завдання, нервовість перед іспитами чи виступами",
+      studentAdvice: [
+        "Діліть завдання на дрібні кроки з чек-листом 'що саме зробити зараз'",
+        "Перед іспитом зробіть 25 хвилин повторення і 25 хвилин простих вправ 'на розігрів'",
+        "Домовтеся про 'баді'-напарника для швидких взаємних перевірок, це знижує напругу"
+      ],
+      teacherAdvice: [
+        "Більше прозорості: зразки рішень, чіткі критерії, декілька контрольних точок у проєктах",
+        "Збільшити доступність допомоги перед іспитами: консультації, короткі питання і відповіді, міні-репетиції виступів"
+      ]
+    },
+    2: { 
+      total: 8, 
+      name: "Поціновувачі порядку",
+      size: 46,
+      description: "Помірний стрес з підвищеною ретельністю та прагненням до порядку",
+      impact: "Перфекціонізм може уповільнювати виконання завдань, але загалом стресстійкі",
+      studentAdvice: [
+        "Визначайте 'достатньо добре' заздалегідь",
+        "Обмежуйте кількість переробок 1-2 ітераціями",
+        "Використовуйте техніки управління часом"
+      ],
+      teacherAdvice: [
+        "Чіткі критерії оцінювання",
+        "Встановлюйте реалістичні дедлайни",
+        "Заохочуйте до експериментів, навіть якщо результат не ідеальний"
+      ]
+    },
+    3: { 
+      total: 3, 
+      name: "Стабільні, але уникаючі",
+      size: 26,
+      description: "Низький стрес, але схильність уникати складні або незнайомі завдання",
+      impact: "Можуть пропускати можливості для росту через небажання виходити з зони комфорту",
+      studentAdvice: [
+        "Починайте з легкого старту, потім поступово ускладнюйте",
+        "Працюйте в парі на складних активностях",
+        "Ставте невеликі виклики собі щотижня"
+      ],
+      teacherAdvice: [
+        "Поступове ускладнення завдань",
+        "Парне програмування з більш амбіційними студентами",
+        "Позитивне підкріплення за спроби, а не тільки за результат"
+      ]
+    }
+  },
+  qmethod: {
+    1: {
+      name: "Стати на власні ноги",
+      size: 22,
+      description: "Що головне: 'Можливість стати більш незалежним', 'Спосіб підготуватися до професії'",
+      mindset: "Я хочу набути конкретних навичок і стати самодостатнім. Детальний план складемо трохи пізніше",
+      studentAdvice: [
+        "Шукайте маленькі перемоги щотижня (завершені задачі, що працюють)"
+      ],
+      teacherAdvice: [
+        "Завдання з ідейною глибиною",
+        "Розбір їхніх завдань з детальним зворотним зв'язком",
+        "Короткі рефлексії зі студентами 'Що я про себе зрозумів як про розробника?'"
+      ]
+    },
+    2: {
+      name: "Вчитись широко і розібратися в собі",
+      size: 47,
+      description: "Що головне: 'Розширення кругозору', 'Можливість краще зрозуміти себе'",
+      mindset: "Мені цікаво багато чого, і я хочу спробувати різні речі, щоб зрозуміти, що мене справді захоплює. Детальний план складемо трохи пізніше",
+      studentAdvice: [
+        "Шукайте маленькі перемоги щотижня (завершені задачі, що працюють)"
+      ],
+      teacherAdvice: [
+        "Завдання з ідейною глибиною",
+        "Розбір їхніх завдань з детальним зворотним зв'язком",
+        "Короткі рефлексії зі студентами 'Що я про себе зрозумів як про розробника?'"
+      ]
+    },
+    3: {
+      name: "Наступний крок — за планом",
+      size: 14,
+      description: "Що головне: 'Очевидний наступний крок після школи', 'Можливість визначитись... і спланувати майбутнє'",
+      mindset: "Я бачу університет як логічний крок у своєму маршруті. Мені комфортно, коли є структура, віхи та дедлайни",
+      studentAdvice: [
+        "Просіть прозорі критерії і віхи вашого навчання",
+        "Це нормально — рухатися за планом, головне, щоб за кожною відміткою стояла конкретна навичка"
+      ],
+      teacherAdvice: [
+        "Чіткі дорожні карти, щоб ускладнення навчання відбувалось малими кроками",
+        "Явно демонструвати студентам їхній прогрес (чек-листи, трекери навичок)"
+      ]
+    }
+  }
+};
+
+// Chart instances storage
+let radarCharts = {};
+
+// ========================================
+// INITIALIZATION FUNCTIONS
+// ========================================
+
+function initializeSurvey() {
+  const surveyApp = document.getElementById('survey-app');
+  if (!surveyApp) {
+    console.error('survey-app element not found');
+    return;
+  }
+  
+  console.log('Creating survey HTML...');
+  
+  // Create main survey HTML
+  surveyApp.innerHTML = `
+    <div class="survey-section">
+      <h3>Демографічна інформація</h3>
+      <div class="question-block">
+        <label class="question-label">Ваш вік:</label>
+        <input type="number" id="age" min="16" max="50" value="18" style="width: 100px; padding: 5px;">
+      </div>
+      <div class="question-block">
+        <label class="question-label">Ваша стать:</label>
+        <select id="gender" style="width: 200px; padding: 5px;">
+          <option value="Чоловічий">Чоловічий</option>
+          <option value="Жіночий">Жіночий</option>
+          <option value="Інший">Інший</option>
+        </select>
+      </div>
+      <div class="question-block">
+        <label class="question-label">Спеціальність:</label>
+        <select id="specialty" style="width: 100%; padding: 5px;">
+          <option value="121 Інженерія програмного забезпечення">121 Інженерія програмного забезпечення</option>
+          <option value="122 Комп'ютерні науки">122 Комп'ютерні науки</option>
+          <option value="123 Комп'ютерна інженерія">123 Комп'ютерна інженерія</option>
+          <option value="125 Кібербезпека">125 Кібербезпека</option>
+          <option value="126 Інформаційні системи та технології">126 Інформаційні системи та технології</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="survey-section">
+      <h3>Частина 1: Особистість (HEXACO-18)</h3>
+      <p><em>Оцініть, наскільки точно кожне твердження описує вас:</em></p>
+      <div id="hexaco-section"></div>
+    </div>
+
+    <div class="survey-section">
+      <h3>Частина 2: Професійні інтереси (RIASEC)</h3>
+      <p><em>Оцініть, наскільки вам цікаві наступні діяльності:</em></p>
+      <div id="riasec-section"></div>
+    </div>
+
+    <div class="survey-section">
+      <h3>Частина 3: Рівень стресу (SCL-9-NR)</h3>
+      <p><em>Як часто за останній тиждень ви відчували:</em></p>
+      <div id="scl-section"></div>
+    </div>
+
+    <div class="survey-section">
+      <h3>Частина 4: Сенс навчання в університеті</h3>
+      <p><em>Проранжуйте твердження від найважливішого (1) до найменш важливого (8). Перетягніть елементи для зміни порядку:</em></p>
+      <div id="ranking-container"></div>
+    </div>
+
+    <div id="validation-message"></div>
+
+    <button class="submit-button no-print" onclick="calculateResults()">Отримати результати</button>
+
+    <div id="loading-spinner">
+      <div class="spinner"></div>
+      <p>Обробка результатів...</p>
+    </div>
+
+    <div id="results" class="results-section">
+      <h2>Ваші результати</h2>
+      <div id="results-container"></div>
+    </div>
+  `;
+  
+  console.log('Survey HTML created, generating questions...');
+  
+  // Small delay to ensure DOM is updated
+  setTimeout(function() {
+    generateSurveyQuestions();
+  }, 100);
+}
+
+function generateSurveyQuestions() {
+  console.log('Generating questions...');
+  
+  try {
+    // Generate HEXACO questions
+    let hexacoHtml = '';
+    hexacoQuestions.forEach((q, i) => {
+      hexacoHtml += `
+        <div class="question-block" data-question="${q.id}">
+          <div class="question-label">${i + 1}. ${q.text}</div>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="1" id="${q.id}_1" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_1">Зовсім неточно</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="2" id="${q.id}_2" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_2">Швидше неточно</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="3" id="${q.id}_3" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_3">Швидше точно</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="4" id="${q.id}_4" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_4">Дуже точно</label>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    
+    const hexacoSection = document.getElementById('hexaco-section');
+    if (hexacoSection) {
+      hexacoSection.innerHTML = hexacoHtml;
+      console.log('HEXACO questions generated successfully');
+    } else {
+      console.error('hexaco-section element not found');
+      return;
+    }
+
+    // Generate RIASEC questions
+    let riasecHtml = '';
+    riasecQuestions.forEach((q, i) => {
+      riasecHtml += `
+        <div class="question-block" data-question="${q.id}">
+          <div class="question-label">${i + 1}. ${q.text}</div>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="1" id="${q.id}_1" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_1">Зовсім нецікаво</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="2" id="${q.id}_2" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_2">Швидше нецікаво</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="3" id="${q.id}_3" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_3">Швидше цікаво</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="4" id="${q.id}_4" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_4">Дуже цікаво</label>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    
+    const riasecSection = document.getElementById('riasec-section');
+    if (riasecSection) {
+      riasecSection.innerHTML = riasecHtml;
+      console.log('RIASEC questions generated successfully');
+    } else {
+      console.error('riasec-section element not found');
+      return;
+    }
+
+    // Generate SCL questions
+    let sclHtml = '';
+    sclQuestions.forEach((q, i) => {
+      sclHtml += `
+        <div class="question-block" data-question="${q.id}">
+          <div class="question-label">${i + 1}. ${q.text}</div>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="0" id="${q.id}_0" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_0">Ніколи</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="1" id="${q.id}_1" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_1">Зрідка</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="2" id="${q.id}_2" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_2">Періодично</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="${q.id}" value="3" id="${q.id}_3" onchange="clearValidation('${q.id}')">
+              <label for="${q.id}_3">Майже постійно</label>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    
+    const sclSection = document.getElementById('scl-section');
+    if (sclSection) {
+      sclSection.innerHTML = sclHtml;
+      console.log('SCL questions generated successfully');
+    } else {
+      console.error('scl-section element not found');
+      return;
+    }
+
+    // Generate Q-method ranking
+    let rankingHtml = '';
+    qStatements.forEach((s, i) => {
+      rankingHtml += `
+        <div class="ranking-item" draggable="true" data-index="${i + 1}">
+          <span class="rank-number">${i + 1}.</span> ${s}
+        </div>
+      `;
+    });
+    
+    const rankingContainer = document.getElementById('ranking-container');
+    if (rankingContainer) {
+      rankingContainer.innerHTML = rankingHtml;
+      console.log('Q-method ranking generated successfully');
+      setupDragAndDrop();
+    } else {
+      console.error('ranking-container element not found');
+      return;
+    }
+
+    console.log('All survey sections generated successfully!');
+    
+  } catch (error) {
+    console.error('Error generating questions:', error);
+  }
+}
+
+// ========================================
+// VALIDATION FUNCTIONS
+// ========================================
+
+function clearValidation(questionId) {
+  const questionBlock = document.querySelector(`[data-question="${questionId}"]`);
+  if (questionBlock) {
+    questionBlock.classList.remove('unanswered');
+  }
+  
+  // Clear validation message if all questions are answered
+  if (validateAllAnswered(true)) {
+    document.getElementById('validation-message').innerHTML = '';
+  }
+}
+
+function validateAllAnswered(silent = false) {
+  const missingQuestions = {
+    hexaco: [],
+    riasec: [],
+    scl: []
+  };
+  
+  let allAnswered = true;
+  
+  // Check HEXACO questions
+  hexacoQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) {
+      missingQuestions.hexaco.push(q.id);
+      allAnswered = false;
+      const questionBlock = document.querySelector(`[data-question="${q.id}"]`);
+      if (questionBlock) questionBlock.classList.add('unanswered');
+    }
+  });
+  
+  // Check RIASEC questions
+  riasecQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) {
+      missingQuestions.riasec.push(q.id);
+      allAnswered = false;
+      const questionBlock = document.querySelector(`[data-question="${q.id}"]`);
+      if (questionBlock) questionBlock.classList.add('unanswered');
+    }
+  });
+  
+  // Check SCL questions
+  sclQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) {
+      missingQuestions.scl.push(q.id);
+      allAnswered = false;
+      const questionBlock = document.querySelector(`[data-question="${q.id}"]`);
+      if (questionBlock) questionBlock.classList.add('unanswered');
+    }
+  });
+  
+  if (!allAnswered && !silent) {
+    showValidationErrors(missingQuestions);
+  }
+  
+  return allAnswered;
+}
+
+function showValidationErrors(missingQuestions) {
+  let errorHtml = '<div class="validation-error"><strong>Будь ласка, дайте відповіді на всі питання:</strong><ul>';
+  
+  if (missingQuestions.hexaco.length > 0) {
+    errorHtml += '<li>HEXACO: питання ' + 
+      missingQuestions.hexaco.map(id => parseInt(id.replace('hex', ''))).join(', ') + '</li>';
+  }
+  
+  if (missingQuestions.riasec.length > 0) {
+    errorHtml += '<li>RIASEC: питання ' + 
+      missingQuestions.riasec.map(id => parseInt(id.replace('ria', ''))).join(', ') + '</li>';
+  }
+  
+  if (missingQuestions.scl.length > 0) {
+    errorHtml += '<li>SCL-9-NR: питання ' + 
+      missingQuestions.scl.map(id => parseInt(id.replace('scl', ''))).join(', ') + '</li>';
+  }
+  
+  errorHtml += '</ul></div>';
+  document.getElementById('validation-message').innerHTML = errorHtml;
+  
+  // Scroll to first unanswered question
+  const firstUnanswered = document.querySelector('.question-block.unanswered');
+  if (firstUnanswered) {
+    firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// ========================================
+// DRAG AND DROP FOR RANKING
+// ========================================
+
+function setupDragAndDrop() {
+  const container = document.getElementById('ranking-container');
+  if (!container) return;
+  
+  const items = container.querySelectorAll('.ranking-item');
+  
+  items.forEach(item => {
+    item.addEventListener('dragstart', handleDragStart);
+    item.addEventListener('dragover', handleDragOver);
+    item.addEventListener('drop', handleDrop);
+    item.addEventListener('dragend', handleDragEnd);
+  });
+}
+
+let draggedElement = null;
+
+function handleDragStart(e) {
+  draggedElement = this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/html', this.innerHTML);
+}
+
+function handleDragOver(e) {
+  if (e.preventDefault) {
+    e.preventDefault();
+  }
+  e.dataTransfer.dropEffect = 'move';
+  
+  const afterElement = getDragAfterElement(document.getElementById('ranking-container'), e.clientY);
+  if (afterElement == null) {
+    document.getElementById('ranking-container').appendChild(draggedElement);
+  } else {
+    document.getElementById('ranking-container').insertBefore(draggedElement, afterElement);
+  }
+  return false;
+}
+
+function handleDrop(e) {
+  if (e.stopPropagation) {
+    e.stopPropagation();
+  }
+  updateRankNumbers();
+  return false;
+}
+
+function handleDragEnd(e) {
+  this.classList.remove('dragging');
+}
+
+function getDragAfterElement(container, y) {
+  const draggableElements = [...container.querySelectorAll('.ranking-item:not(.dragging)')];
+  
+  return draggableElements.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    
+    if (offset < 0 && offset > closest.offset) {
+      return { offset: offset, element: child };
+    } else {
+      return closest;
+    }
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+function updateRankNumbers() {
+  const items = document.querySelectorAll('.ranking-item');
+  items.forEach((item, index) => {
+    const rankSpan = item.querySelector('.rank-number');
+    if (rankSpan) {
+      rankSpan.textContent = `${index + 1}.`;
+    }
+  });
+}
+
+// ========================================
+// CALCULATE RESULTS
+// ========================================
+
+function calculateResults() {
+  // Clear previous validation messages
+  document.getElementById('validation-message').innerHTML = '';
+  
+  // Show loading spinner
+  document.getElementById('loading-spinner').style.display = 'block';
+  
+  // Validate that all questions are answered
+  const allAnswered = validateAllAnswered();
+  if (!allAnswered) {
+    document.getElementById('loading-spinner').style.display = 'none';
+    return;
+  }
+
+  // Calculate scores
+  const hexacoScores = calculateHexaco();
+  const riasecScores = calculateRiasec();
+  const sclScores = calculateScl();
+  const qRanking = getQRanking();
+  
+  // Determine clusters
+  const clusters = determineClusters(hexacoScores, riasecScores, sclScores, qRanking);
+  
+  // Generate results HTML
+  const resultsHtml = generateResultsHtml(hexacoScores, riasecScores, sclScores, qRanking, clusters);
+  
+  // Display results
+  setTimeout(() => {
+    document.getElementById('results-container').innerHTML = resultsHtml;
+    document.getElementById('loading-spinner').style.display = 'none';
+    document.getElementById('results').classList.add('results-visible');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    
+    // Create radar charts after DOM is updated
+    setTimeout(() => {
+      createRadarCharts(hexacoScores, riasecScores, sclScores, clusters);
+    }, 100);
+  }, 1000);
+}
+
+function calculateHexaco() {
+  const scores = { H: [], E: [], X: [], A: [], C: [], O: [] };
+  
+  hexacoQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) return;
+    
+    let value = parseInt(checkedInput.value);
+    
+    // Apply reverse scoring if needed
+    if (q.reverse) {
+      value = 5 - value;
+    }
+    
+    scores[q.scale].push(value);
+  });
+  
+  // Calculate means
+  const means = {};
+  for (let scale in scores) {
+    means[scale] = scores[scale].length > 0 ? 
+      scores[scale].reduce((a, b) => a + b, 0) / scores[scale].length : 0;
+  }
+  
+  return means;
+}
+
+function calculateRiasec() {
+  const scores = { R: [], I: [], A: [], S: [], E: [], C: [] };
+  
+  riasecQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) return;
+    
+    const value = parseInt(checkedInput.value);
+    scores[q.scale].push(value);
+  });
+  
+  // Calculate sums
+  const sums = {};
+  for (let scale in scores) {
+    sums[scale] = scores[scale].reduce((a, b) => a + b, 0);
+  }
+  
+  return sums;
+}
+
+function calculateScl() {
+  const scores = [];
+  let total = 0;
+  
+  sclQuestions.forEach(q => {
+    const checkedInput = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (!checkedInput) return;
+    
+    const value = parseInt(checkedInput.value);
+    scores.push(value);
+    total += value;
+  });
+  
+  return { individual: scores, total: total };
+}
+
+function getQRanking() {
+  const items = document.querySelectorAll('.ranking-item');
+  const ranking = [];
+  
+  items.forEach(item => {
+    const originalIndex = parseInt(item.dataset.index);
+    ranking.push(originalIndex);
+  });
+  
+  return ranking;
+}
+
+function determineClusters(hexaco, riasec, scl, qRanking) {
+  // Calculate distances to each cluster profile
+  let hexacoCluster = 1;
+  let minDistance = Infinity;
+  
+  for (let c in clusterProfiles.hexaco) {
+    const profile = clusterProfiles.hexaco[c];
+    const distance = Math.sqrt(
+      Math.pow(hexaco.H - profile.H, 2) +
+      Math.pow(hexaco.E - profile.E, 2) +
+      Math.pow(hexaco.X - profile.X, 2) +
+      Math.pow(hexaco.A - profile.A, 2) +
+      Math.pow(hexaco.C - profile.C, 2) +
+      Math.pow(hexaco.O - profile.O, 2)
+    );
+    if (distance < minDistance) {
+      minDistance = distance;
+      hexacoCluster = parseInt(c);
+    }
+  }
+  
+  // RIASEC cluster
+  minDistance = Infinity;
+  let riasecCluster = 1;
+  for (let c in clusterProfiles.riasec) {
+    const profile = clusterProfiles.riasec[c];
+    const distance = Math.sqrt(
+      Math.pow(riasec.R - profile.R, 2) +
+      Math.pow(riasec.I - profile.I, 2) +
+      Math.pow(riasec.A - profile.A, 2) +
+      Math.pow(riasec.S - profile.S, 2) +
+      Math.pow(riasec.E - profile.E, 2) +
+      Math.pow(riasec.C - profile.C, 2)
+    );
+    if (distance < minDistance) {
+      minDistance = distance;
+      riasecCluster = parseInt(c);
+    }
+  }
+  
+  // SCL cluster based on total score
+  let sclCluster = 1;
+  if (scl.total <= 5) sclCluster = 3;
+  else if (scl.total <= 12) sclCluster = 2;
+  else sclCluster = 1;
+  
+  // Q-method cluster (simplified based on top priorities)
+  let qCluster = 1;
+  if (qRanking[0] === 1 || qRanking[1] === 1) qCluster = 1; // Career focus
+  else if (qRanking[0] === 4 || qRanking[1] === 4 || qRanking[0] === 5 || qRanking[1] === 5) qCluster = 2; // Self-discovery
+  else qCluster = 3; // Structured path
+  
+  return {
+    hexaco: hexacoCluster,
+    riasec: riasecCluster,
+    scl: sclCluster,
+    qmethod: qCluster
+  };
+}
+
+// ========================================
+// RESULTS GENERATION WITH DETAILED COMPARISONS
+// ========================================
+
+function generateResultsHtml(hexaco, riasec, scl, qRanking, clusters) {
+  let html = `
+    <div class="result-card">
+      <h3>🧩 Профіль особистості HEXACO</h3>
+      <div class="radar-container">
+        <canvas id="hexaco-chart" width="400" height="400"></canvas>
+      </div>
+      ${generateDetailedHexacoProfile(hexaco, clusters.hexaco)}
+    </div>
+
+    <div class="result-card">
+      <h3>💼 Професійні інтереси RIASEC</h3>
+      <div class="radar-container">
+        <canvas id="riasec-chart" width="400" height="400"></canvas>
+      </div>
+      ${generateDetailedRiasecProfile(riasec, clusters.riasec)}
+    </div>
+
+    <div class="result-card">
+      <h3>🧘 Рівень стресу та психологічне благополуччя</h3>
+      <div class="radar-container">
+        <canvas id="scl-chart" width="400" height="400"></canvas>
+      </div>
+      ${generateDetailedSclProfile(scl, clusters.scl)}
+    </div>
+
+    <div class="result-card">
+      <h3>🎯 Сенс навчання в університеті</h3>
+      <div class="radar-container">
+        <canvas id="qmethod-chart" width="400" height="400"></canvas>
+      </div>
+      ${generateDetailedQProfile(qRanking, clusters.qmethod)}
+    </div>
+
+    <div class="result-card">
+      <h3>📋 Інтегровані рекомендації</h3>
+      ${generateIntegratedRecommendations(clusters, hexaco, riasec, scl)}
+    </div>
+
+    <div class="result-card no-print">
+      <button onclick="window.print()" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+        🖨️ Роздрукувати результати
+      </button>
+    </div>
+  `;
+  
+  return html;
+}
+
+function generateDetailedHexacoProfile(hexaco, cluster) {
+  const profile = clusterProfiles.hexaco[cluster];
+  
+  const hexacoLabels = {
+    'H': 'Чесність-Скромність',
+    'E': 'Емоційність', 
+    'X': 'Екстраверсія',
+    'A': 'Приємність',
+    'C': 'Сумлінність',
+    'O': 'Відкритість досвіду'
+  };
+
+  const hexacoDescriptions = {
+    'H': {
+      high: 'Висока етичність, чесність, скромність. Уникнення маніпуляцій та несправедливої переваги',
+      medium: 'Збалансована позиція між чесністю та прагматизмом',
+      low: 'Більша готовність використовувати лестощі чи маніпуляції для досягнення цілей'
+    },
+    'E': {
+      high: 'Висока емоційна чутливість, схильність до тривожності та переживань',
+      medium: 'Помірна емоційна реактивність, нормальний рівень переживань',
+      low: 'Емоційна стабільність, спокійність у стресових ситуаціях'
+    },
+    'X': {
+      high: 'Екстраверсія, енергійність, соціальність, потреба в спілкуванні',
+      medium: 'Збалансованість між інтроверсією та екстраверсією',
+      low: 'Інтроверсія, перевага тихих активностей, менша потреба в соціальних контактах'
+    },
+    'A': {
+      high: 'Доброзичливість, готовність до співпраці, толерантність',
+      medium: 'Збалансований підхід у міжособистісних відносинах',
+      low: 'Критичність, готовність до конфлікту, жорсткість в оцінках'
+    },
+    'C': {
+      high: 'Висока організованість, дисципліна, наполегливість у досягненні цілей',
+      medium: 'Помірна організованість та самоконтроль',
+      low: 'Гнучкість, спонтанність, менша схильність до планування'
+    },
+    'O': {
+      high: 'Відкритість новому досвіду, креативність, інтелектуальна допитливість',
+      medium: 'Збалансованість між новизною та традиціями',
+      low: 'Традиційність, практичність, консерватизм у поглядах'
+    }
+  };
+  
+  let html = `
+    <div class="profile-match">
+      <h4>Ваш тип особистості: ${profile.name}</h4>
+      <p><strong>Розмір групи:</strong> ${profile.size} студентів з 83 (${Math.round(profile.size/83*100)}%)</p>
+      <p><strong>Опис:</strong> ${profile.description}</p>
+      <p><strong>Сильні сторони:</strong> ${profile.strengths}</p>
+      <p><strong>Можливі ризики:</strong> ${profile.risks}</p>
+    </div>
+    
+    <h5>Порівняння з вашою групою:</h5>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Шкала</th>
+          <th>Ваш бал</th>
+          <th>Типовий профіль</th>
+          <th>Різниця</th>
+          <th>Інтерпретація</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  
+  for (let scale in hexaco) {
+    const userScore = hexaco[scale];
+    const profileScore = profile[scale];
+    const diff = userScore - profileScore;
+    const level = userScore >= 3.5 ? 'high' : userScore >= 2.5 ? 'medium' : 'low';
+    
+    html += `
+      <tr>
+        <td><strong>${hexacoLabels[scale]} (${scale})</strong></td>
+        <td>${userScore.toFixed(2)}</td>
+        <td>${profileScore.toFixed(2)}</td>
+        <td class="${diff > 0.3 ? 'above-average' : diff < -0.3 ? 'below-average' : ''}">
+          ${diff > 0 ? '+' : ''}${diff.toFixed(2)}
+        </td>
+        <td>${hexacoDescriptions[scale][level]}</td>
+      </tr>
+    `;
+  }
+  
+  html += `
+      </tbody>
+    </table>
+    
+    <div class="strength-box">
+      <h5>🎯 Рекомендації для вас як студента:</h5>
+      <ul>
+        ${profile.studentAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>👨‍🏫 Рекомендації для викладачів:</h5>
+      <ul>
+        ${profile.teacherAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  return html;
+}
+
+function generateDetailedRiasecProfile(riasec, cluster) {
+  const profile = clusterProfiles.riasec[cluster];
+  
+  const riasecLabels = {
+    'R': 'Реалістичний',
+    'I': 'Дослідницький', 
+    'A': 'Артистичний',
+    'S': 'Соціальний',
+    'E': 'Підприємницький',
+    'C': 'Конвенційний'
+  };
+
+  const riasecDescriptions = {
+    'R': 'Інтерес до практичної роботи з предметами, інструментами, машинами',
+    'I': 'Інтерес до дослідницької та аналітичної діяльності, розв\'язування складних проблем',
+    'A': 'Інтерес до творчої, художньої діяльності, самовираження',
+    'S': 'Інтерес до роботи з людьми, допомоги іншим, навчання',
+    'E': 'Інтерес до лідерства, управління, переконування людей',
+    'C': 'Інтерес до організаційної роботи, систематизації, дотримання правил'
+  };
+  
+  let html = `
+    <div class="profile-match">
+      <h4>Ваш профіль інтересів: ${profile.name}</h4>
+      <p><strong>Розмір групи:</strong> ${profile.size} студентів з 83 (${Math.round(profile.size/83*100)}%)</p>
+      <p><strong>Опис:</strong> ${profile.description}</p>
+      <p><strong>Що вам подобається:</strong> ${profile.interests}</p>
+      <p><strong>Зона для розвитку:</strong> ${profile.growthArea}</p>
+    </div>
+    
+    <h5>Порівняння з вашою групою:</h5>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Тип інтересів</th>
+          <th>Ваш бал</th>
+          <th>Типовий профіль</th>
+          <th>Різниця</th>
+          <th>Інтерпретація</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  
+  for (let scale in riasec) {
+    const userScore = riasec[scale];
+    const profileScore = profile[scale];
+    const diff = userScore - profileScore;
+    const level = userScore >= 10 ? 'високий' : userScore >= 7 ? 'помірний' : 'низький';
+    
+    html += `
+      <tr>
+        <td><strong>${riasecLabels[scale]} (${scale})</strong></td>
+        <td>${userScore}</td>
+        <td>${profileScore}</td>
+        <td class="${diff > 2 ? 'above-average' : diff < -2 ? 'below-average' : ''}">
+          ${diff > 0 ? '+' : ''}${diff}
+        </td>
+        <td>${riasecDescriptions[scale]} (${level} рівень)</td>
+      </tr>
+    `;
+  }
+  
+  html += `
+      </tbody>
+    </table>
+    
+    <div class="strength-box">
+      <h5>🎯 Рекомендації для вас як студента:</h5>
+      <ul>
+        ${profile.studentAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>👨‍🏫 Рекомендації для викладачів:</h5>
+      <ul>
+        ${profile.teacherAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  return html;
+}
+
+function generateDetailedSclProfile(scl, cluster) {
+  const profile = clusterProfiles.scl[cluster];
+  const stressLevel = scl.total <= 5 ? "Низький" : scl.total <= 12 ? "Помірний" : scl.total <= 20 ? "Підвищений" : "Високий";
+  
+  const sclLabels = [
+    "Ворожість", "Міжособистісна чутливість", "Тривожність",
+    "Фобічна тривожність", "Параноїдальні переживання", "Обсесивно-компульсивні прояви",
+    "Депресивність", "Соматизація", "Психотизм"
+  ];
+
+  const sclDescriptions = [
+    "Дратівливість, спалахи злості, схільність різко відповідати чи сперечатись",
+    "Болісна реакція на оцінку інших, сором'язливість, відчуття 'я гірший/гірша за інших'",
+    "Постійне хвилювання, напруження, 'накручування' себе",
+    "Різка тривога в конкретних ситуаціях/місцях, яких хочеться уникати",
+    "Підозріливість, відчуття, що інші мають погані наміри; надмірна настороженість",
+    "Нав'язливі думки й перевірки, труднощі 'відпустити' й перейти далі",
+    "Пригнічений настрій, втрата інтересу, низька енергія",
+    "Тілесні прояви напруги (серцебиття, спазми, біль), не завжди пов'язані з хворобою",
+    "Відчуття відчуження, 'дивні' переживання; загальний індикатор віддаленості від буденності"
+  ];
+  
+  let html = `
+    <div class="profile-match">
+      <h4>Ваш профіль стресу: ${profile.name}</h4>
+      <p><strong>Розмір групи:</strong> ${profile.size} студентів з 83 (${Math.round(profile.size/83*100)}%)</p>
+      <p><strong>Опис:</strong> ${profile.description}</p>
+      <p><strong>Як може впливати на навчання:</strong> ${profile.impact}</p>
+    </div>
+    
+    <h5>Загальний рівень стресу: <span class="${scl.total > 15 ? 'above-average' : scl.total < 8 ? 'below-average' : ''}">${stressLevel}</span> (${scl.total} з 27)</h5>
+    
+    <h5>Детальний розбір симптомів стресу:</h5>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Симптом</th>
+          <th>Ваш рівень</th>
+          <th>Опис</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  
+  scl.individual.forEach((score, i) => {
+    const level = score === 0 ? "Відсутній" : score === 1 ? "Низький" : score === 2 ? "Помірний" : "Високий";
+    const className = score >= 2 ? 'above-average' : score === 0 ? 'below-average' : '';
+    
+    html += `
+      <tr>
+        <td><strong>${sclLabels[i]}</strong></td>
+        <td class="${className}">${level} (${score}/3)</td>
+        <td>${sclDescriptions[i]}</td>
+      </tr>
+    `;
+  });
+  
+  html += `
+      </tbody>
+    </table>
+  `;
+  
+  if (scl.total > 15) {
+    html += `
+      <div class="warning-box">
+        <h5>⚠️ Важливо!</h5>
+        <p>Ваш рівень стресу досить високий. Це нормальна реакція на складності навчання, але варто звернути увагу на своє самопочуття.</p>
+        <p><strong>Рекомендуємо:</strong> звернутися до психологічної служби університету або інших фахівців для отримання підтримки.</p>
+      </div>
+    `;
+  }
+  
+  html += `
+    <div class="strength-box">
+      <h5>🎯 Рекомендації для вас як студента:</h5>
+      <ul>
+        ${profile.studentAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>👨‍🏫 Рекомендації для викладачів:</h5>
+      <ul>
+        ${profile.teacherAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  return html;
+}
+
+function generateDetailedQProfile(ranking, cluster) {
+  const profile = clusterProfiles.qmethod[cluster];
+  
+  let html = `
+    <div class="profile-match">
+      <h4>Ваша мотивація: ${profile.name}</h4>
+      <p><strong>Розмір групи:</strong> ${profile.size} студентів з 83 (${Math.round(profile.size/83*100)}%)</p>
+      <p><strong>Опис:</strong> ${profile.description}</p>
+      <p><strong>Ваше ставлення:</strong> ${profile.mindset}</p>
+    </div>
+    
+    <h5>Ваші пріоритети навчання:</h5>
+    <ol>
+  `;
+  
+  ranking.forEach((index, position) => {
+    if (index >= 1 && index <= qStatements.length) {
+      html += `<li><strong>${qStatements[index - 1]}</strong></li>`;
+    }
+  });
+  
+  html += `
+    </ol>
+    
+    <div class="strength-box">
+      <h5>🎯 Рекомендації для вас як студента:</h5>
+      <ul>
+        ${profile.studentAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>👨‍🏫 Рекомендації для викладачів:</h5>
+      <ul>
+        ${profile.teacherAdvice.map(advice => `<li>${advice}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  return html;
+}
+
+function generateIntegratedRecommendations(clusters, hexaco, riasec, scl) {
+  let html = `
+    <p>На основі комплексного аналізу ваших результатів по всіх шкалах, ось персоналізовані рекомендації для оптимізації вашого навчання:</p>
+    
+    <div class="strength-box">
+      <h5>🎯 Ключові сильні сторони для використання:</h5>
+      <ul>
+  `;
+  
+  // Generate strengths based on high scores
+  if (hexaco.H > 3.2) html += '<li><strong>Етичність:</strong> Використовуйте свою чесність для створення довірливих відносин у команді</li>';
+  if (hexaco.X > 3.2) html += '<li><strong>Соціальність:</strong> Беріть активну участь у групових проектах та обміні досвідом</li>';
+  if (hexaco.C > 3.2) html += '<li><strong>Організованість:</strong> Ставайте координатором проектів та плануйте для команди</li>';
+  if (hexaco.O > 3.2) html += '<li><strong>Відкритість:</strong> Експериментуйте з новими технологіями та підходами</li>';
+  if (riasec.I > 9) html += '<li><strong>Аналітичність:</strong> Фокусуйтесь на складних алгоритмах та дослідженнях</li>';
+  if (riasec.S > 9) html += '<li><strong>Соціальна орієнтація:</strong> Займайтесь UX-дослідженнями та взаємодією з користувачами</li>';
+  if (riasec.E > 9) html += '<li><strong>Лідерство:</strong> Очолюйте проекти та презентуйте рішення команди</li>';
+  
+  html += `
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>⚠️ Зони для розвитку та уваги:</h5>
+      <ul>
+  `;
+  
+  // Generate development areas based on low scores or high stress
+  if (hexaco.X < 2.5) html += '<li><strong>Комунікація:</strong> Плануйте регулярні короткі зустрічі з командою для обміну ідеями</li>';
+  if (hexaco.C < 2.5) html += '<li><strong>Організація:</strong> Використовуйте цифрові інструменти для планування та трекінгу завдань</li>';
+  if (riasec.R < 6 && riasec.I < 8) html += '<li><strong>Технічні навички:</strong> Приділіть більше уваги практичному програмуванню</li>';
+  if (scl.total > 12) html += '<li><strong>Управління стресом:</strong> Розвивайте техніки релаксації та тайм-менеджменту</li>';
+  
+  html += `
+      </ul>
+    </div>
+    
+    <div class="strength-box">
+      <h5>📚 Спеціалізовані навчальні стратегії:</h5>
+      <ul>
+  `;
+  
+  // Generate learning strategies based on profile combination
+  const hexacoProfile = clusterProfiles.hexaco[clusters.hexaco];
+  const riasecProfile = clusterProfiles.riasec[clusters.riasec];
+  const sclProfile = clusterProfiles.scl[clusters.scl];
+  
+  if (clusters.hexaco === 1) html += '<li><strong>Глибокий фокус:</strong> Виділяйте великі блоки часу для концентрованої роботи над складними задачами</li>';
+  if (clusters.hexaco === 2) html += '<li><strong>Структурованість:</strong> Створюйте детальні плани навчання з чіткими дедлайнами</li>';
+  if (clusters.hexaco === 3) html += '<li><strong>Креативний підхід:</strong> Поєднуйте традиційне навчання з експериментами та новими ідеями</li>';
+  
+  if (clusters.riasec === 1) html += '<li><strong>Теорія + практика:</strong> Поглиблюйте теоретичні знання та застосовуйте їх у код-челенджах</li>';
+  if (clusters.riasec === 2) html += '<li><strong>Проектний підхід:</strong> Створюйте повноцінні проекти від ідеї до релізу</li>';
+  if (clusters.riasec === 3) html += '<li><strong>Процес-орієнтованість:</strong> Фокусуйтесь на якості коду, тестуванні та документації</li>';
+  
+  if (clusters.scl === 1) html += '<li><strong>Пошагове навчання:</strong> Розбивайте складні теми на маленькі, зрозумілі частини</li>';
+  if (clusters.scl === 2) html += '<li><strong>Збалансованість:</strong> Чергуйте інтенсивне навчання з відпочинком</li>';
+  if (clusters.scl === 3) html += '<li><strong>Поступове ускладнення:</strong> Починайте з комфортних завдань, поступово підвищуючи складність</li>';
+  
+  html += `
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>🤝 Колаборація та команда:</h5>
+      <ul>
+        <li><strong>Ідеальні партнери:</strong> Шукайте співпрацю зі студентами з профілями "${clusterProfiles.hexaco[clusters.hexaco === 3 ? 1 : clusters.hexaco + 1]?.name}" для балансу</li>
+        <li><strong>Роль у команді:</strong> ${riasecProfile.interests.split(', ')[0]} - ваша природна роль у проектах</li>
+        <li><strong>Зона росту в команді:</strong> ${riasecProfile.growthArea}</li>
+      </ul>
+    </div>
+    
+    <div class="recommendation">
+      <h5>💡 Загальні поради для успішного навчання:</h5>
+      <ul>
+        <li><strong>Підтримка людей поруч</strong> (баді, ментор) - це один із найпростіших і найсильніших антистресових факторів</li>
+        <li><strong>Керування стресом:</strong> Плануйте, розбивайте на маленькі кроки, встановлюйте чіткі критерії виконання</li>
+        <li><strong>Режим:</strong> Достатній сон і менше "дум-скролінгу" перед сном покращують концентрацію та зменшують стрес</li>
+        <li><strong>Мікротехніки зняття стресу:</strong> Навчіться техніки заземлення, дихання по квадрату для використання під час навчання</li>
+      </ul>
+    </div>
+    
+    <div style="border-top: 2px solid #dee2e6; padding-top: 15px; margin-top: 20px; font-style: italic; color: #6c757d;">
+      <p><strong>Важливо пам'ятати:</strong> Цей аналіз надає загальні орієнтири на основі ваших відповідей. Ваша особистість багатогранна, і ви можете проявляти різні якості в різних ситуаціях. Використовуйте ці рекомендації як відправну точку для саморозвитку та адаптуйте їх під свої індивідуальні потреби.</p>
+    </div>
+  `;
+  
+  return html;
+}
+
+// ========================================
+// CHART CREATION
+// ========================================
+
+function createRadarCharts(hexaco, riasec, scl, clusters) {
+  // Destroy existing charts
+  Object.values(radarCharts).forEach(chart => {
+    if (chart) chart.destroy();
+  });
+  
+  // HEXACO chart
+  const hexacoCtx = document.getElementById('hexaco-chart');
+  if (hexacoCtx) {
+    const profile = clusterProfiles.hexaco[clusters.hexaco];
+    radarCharts.hexaco = new Chart(hexacoCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Чесність-Скромність', 'Емоційність', 'Екстраверсія', 'Приємність', 'Сумлінність', 'Відкритість'],
+        datasets: [
+          {
+            label: 'Ваші результати',
+            data: [hexaco.H, hexaco.E, hexaco.X, hexaco.A, hexaco.C, hexaco.O],
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            pointBackgroundColor: 'rgb(75, 192, 192)',
+            pointRadius: 5,
+            lineWidth: 3
+          },
+          {
+            label: `Типовий профіль "${profile.name}"`,
+            data: [profile.H, profile.E, profile.X, profile.A, profile.C, profile.O],
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.1)',
+            pointBackgroundColor: 'rgb(255, 99, 132)',
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+          r: {
+            min: 1,
+            max: 4,
+            ticks: {
+              stepSize: 0.5,
+              font: {
+                size: 12
+              }
+            },
+            pointLabels: {
+              font: {
+                size: 11
+              }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+  }
+  
+  // RIASEC chart
+  const riasecCtx = document.getElementById('riasec-chart');
+  if (riasecCtx) {
+    const profile = clusterProfiles.riasec[clusters.riasec];
+    radarCharts.riasec = new Chart(riasecCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Реалістичний', 'Дослідницький', 'Артистичний', 'Соціальний', 'Підприємницький', 'Конвенційний'],
+        datasets: [
+          {
+            label: 'Ваші результати',
+            data: [riasec.R, riasec.I, riasec.A, riasec.S, riasec.E, riasec.C],
+            borderColor: 'rgb(54, 162, 235)',
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            pointBackgroundColor: 'rgb(54, 162, 235)',
+            pointRadius: 5,
+            lineWidth: 3
+          },
+          {
+            label: `Типовий профіль "${profile.name}"`,
+            data: [profile.R, profile.I, profile.A, profile.S, profile.E, profile.C],
+            borderColor: 'rgb(255, 206, 86)',
+            backgroundColor: 'rgba(255, 206, 86, 0.1)',
+            pointBackgroundColor: 'rgb(255, 206, 86)',
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+          r: {
+            min: 0,
+            max: 15,
+            ticks: {
+              stepSize: 3,
+              font: {
+                size: 12
+              }
+            },
+            pointLabels: {
+              font: {
+                size: 11
+              }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+  }
+}
+
+// ========================================
+// INITIALIZATION
+// ========================================
+
+// Wait for everything to be loaded
+window.addEventListener('load', function() {
+  console.log('Page fully loaded, starting survey initialization...');
+  initializeSurvey();
+});
+
+// Fallback initialization
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('DOM ready, checking survey initialization...');
+  setTimeout(initializeSurvey, 100);
+});
+
+// Additional safety net
+setTimeout(function() {
+  const surveyApp = document.getElementById('survey-app');
+  if (surveyApp && surveyApp.innerHTML.includes('Завантаження опитування')) {
+    console.log('Final retry of survey initialization...');
+    initializeSurvey();
+  }
+}, 2000);
+
+</script>
